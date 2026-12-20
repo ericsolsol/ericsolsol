@@ -1,4 +1,3 @@
-/* ---------- Modal de proyectos ---------- */
 function openProjectModal(id) {
   const modal = document.getElementById('modal-' + id);
   if (modal) modal.classList.remove('hidden');
@@ -8,8 +7,8 @@ function closeProjectModal(id) {
   if (modal) modal.classList.add('hidden');
 }
 
-/* ---------- Datos ---------- */
 const courses = [
+  { name: 'Cybersecurity Defense Analyst Career Path', issuer: 'Cisco Networking Academy', date: 'Nov 2026', desc: 'Operaciones de un SOC: MITRE ATT&CK, búsquedas con Splunk (SPL), triage con alertas basadas en riesgo y playbooks SOAR, y threat hunting con PEAK.', icon: 'fa-solid fa-user-shield', pdf: 'certs/cybersecurity-defense-analyst.pdf', credId: '50eb52b4-b5f5-4108-9712-415455b250fa', verify: 'https://www.credly.com/badges/50eb52b4-b5f5-4108-9712-415455b250fa/public_url' },
   { name: 'Junior Cybersecurity Analyst Career Path', issuer: 'Cisco Networking Academy', date: 'Sep 2026', desc: 'Controles de ciberseguridad, mitigación de amenazas de red y sistemas, evaluación de vulnerabilidades y respuesta a incidentes.', icon: 'fa-solid fa-shield-halved', pdf: 'certs/junior-cybersecurity-analyst.pdf', verify: 'https://www.credly.com/badges/ee5badbe-ac9d-461f-8763-1cecc2fedba8/public_url' },
   { name: 'CCNA: Switching, Routing & Wireless Essentials', issuer: 'Cisco Networking Academy', date: 'Abr 2026', desc: 'VLANs e Inter-VLAN, STP, EtherChannel, WLANs, seguridad de switches y enrutamiento estático IPv4/IPv6.', icon: 'fa-solid fa-network-wired', pdf: 'certs/ccna-switching-routing-wireless.pdf', verify: 'https://www.credly.com/badges/e890af8c-f06b-4df4-9963-a3a07951e501/public_url' },
   { name: 'Ethical Hacker', issuer: 'Cisco Networking Academy', date: 'Ago 2026', desc: 'Metodología de ethical hacking, escaneo de vulnerabilidades, explotación de redes y aplicaciones, y reportes de pentesting.', icon: 'fa-solid fa-user-secret', pdf: 'certs/ethical-hacker.pdf', verify: 'https://www.credly.com/badges/44dfc122-113f-4d1a-a427-2ee305fe5f4a/public_url' },
@@ -20,17 +19,11 @@ const courses = [
   { name: 'Python Essentials 2', issuer: 'Cisco Networking Academy · OpenEDG Python Institute', date: 'Ago 2026', desc: 'Programas multi-módulo, programación orientada a objetos y aplicaciones IoT. Base para la certificación PCAP.', icon: 'fa-brands fa-python', pdf: 'certs/python-essentials-2.pdf', verify: 'https://www.credly.com/badges/62f36980-5406-4f8b-8fd8-9bc5db4c8a20/public_url' }
 ];
 
-// Ruta del PDF de cada curso: certs/<nombre-en-minusculas-con-guiones>.pdf
-// Si un archivo se llama distinto, agrega pdf: 'certs/mi-archivo.pdf' al curso.
-// Opcional: agrega verify: 'https://www.credly.com/badges/...' a un curso para mostrar el botón "Verificar credencial".
-// Las imágenes del visor se leen de certs/img/<mismo-nombre>.jpg
 courses.forEach(c => {
   c.img = c.img || c.pdf.replace('certs/', 'certs/img/').replace(/\.pdf$/, '.jpg');
   c.pdf = c.pdf || 'certs/' + c.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
 });
 
-// Google Drive: agrega drive: 'ID_DEL_ARCHIVO' a un curso (el ID está en el link, entre /d/ y /view).
-// Si no tiene drive, se usa el PDF local de certs/.
 courses.forEach(c => {
   c.openUrl = c.drive ? 'https://drive.google.com/file/d/' + c.drive + '/view' : c.pdf;
   c.downloadUrl = c.drive ? 'https://drive.google.com/uc?export=download&id=' + c.drive : c.pdf;
@@ -72,7 +65,6 @@ document.getElementById('skillsContainer').innerHTML = skills.map(s => `
 
 document.getElementById('cvCerts').innerHTML = courses.map(c => `<li>${c.name}</li>`).join('');
 
-/* ---------- Audio ---------- */
 let audioEnabled = false, audioCtx = null;
 function toggleAudio() {
   audioEnabled = !audioEnabled;
@@ -97,8 +89,6 @@ function beep(freq = 600, dur = .05) {
   } catch (e) { console.error(e); }
 }
 
-/* ---------- Fondo Matrix ---------- */
-// En móvil (o con "reducir movimiento") no se anima: es lo que más CPU/GPU consume.
 const lowPower = matchMedia('(max-width: 768px), (pointer: coarse), (prefers-reduced-motion: reduce)').matches;
 const canvas = document.getElementById('cyberCanvas'), ctx = canvas.getContext('2d');
 const chars = '01101001ERIC_SOLSOL_CYBER_UTP_SENATI_CISCO_PYTHON_KALI', fs = 12;
@@ -135,11 +125,10 @@ function startMatrix() {
   });
 }
 
-/* ---------- Terminal ---------- */
 const cmds = {
   help: 'Comandos disponibles: whoami, certs, skills, contact, cv, clear, date',
   whoami: 'Eric Eli Solsol Fasabi - Estudiante de Ing. de Sistemas e Informática (UTP / SENATI)',
-  certs: 'Cisco Networking Academy: Junior Cybersecurity Analyst, CCNA: Switching Routing & Wireless Essentials, Ethical Hacker, Intro to Cybersecurity, Networking Essentials, Intro to IoT, Python Essentials 1 y 2',
+  certs: 'Cisco Networking Academy: Cybersecurity Defense Analyst, Junior Cybersecurity Analyst, CCNA: Switching Routing & Wireless Essentials, Ethical Hacker, Intro to Cybersecurity, Networking Essentials, Intro to IoT, Python Essentials 1 y 2',
   skills: 'Redes (VLANs, STP, OSPF, IPv4/IPv6), Wireshark, Nmap, VMware/VirtualBox, Linux CLI & Kali, Windows Server, Python, SAP ERP, Excel',
   contact: 'Email: solsolfasabierick@gmail.com | LinkedIn: linkedin.com/in/eric-solsol | GitHub: github.com/ericsolsol'
 };
@@ -168,7 +157,6 @@ function escapeHTML(s) {
   return s.replace(/[&<>'"]/g, t => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[t]));
 }
 
-/* ---------- Skills ---------- */
 function filterSkills(cat, btn) {
   beep(700, .03);
   document.querySelectorAll('.skill-tab').forEach(t => t.classList.remove('on'));
@@ -178,10 +166,8 @@ function filterSkills(cat, btn) {
   });
 }
 
-/* ---------- Modal CV, contacto, toasts ---------- */
 function openCVModal() { beep(850, .05); const m = document.getElementById('cvModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
 function closeCVModal() { const m = document.getElementById('cvModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-// Pega aquí el ID de Drive del CV (entre /d/ y /view). Vacío = usa cv/CV_Eric_Solsol_Practicante_TI.pdf
 const CV_DRIVE_ID = '';
 function downloadCV() {
   beep(1000, .08);
@@ -191,9 +177,13 @@ function downloadCV() {
   document.body.appendChild(a); a.click(); a.remove();
   showToast('Descargando CV...', 'success'); closeCVModal();
 }
-function handleContactSubmit(e) {
-  e.preventDefault(); beep(1000, .1);
-  showToast('¡Mensaje enviado exitosamente! Te responderé pronto.', 'success'); e.target.reset();
+function copyEmail() {
+  beep(800, .05);
+  const txt = document.getElementById('myEmailText').innerText.trim();
+  const done = () => showToast('Correo copiado al portapapeles', 'success');
+  const fail = () => showToast('No se pudo copiar el correo', 'info');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fail);
+  else fail();
 }
 function viewCert(i) {
   beep(850, .05);
@@ -226,7 +216,6 @@ function showToast(msg, type = 'info') {
   setTimeout(() => { t.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => t.remove(), 300); }, 3500);
 }
 
-/* ---------- Inicio ---------- */
 window.onload = function () {
   startMatrix();
   const titles = ['Estudiante de Ingeniería de Sistemas', 'Ciberseguridad & Redes Cisco (CCNA)', 'Automatización con Python', 'Despliegue de Entornos Virtualizados'];
